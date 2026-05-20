@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menunggu Konfirmasi - Senja Bakehouse</title>
+  <link rel="stylesheet" href="proses-pembayaran.css">
+</head>
+<body>
+
+  <div class="waiting-screen" id="waitingScreen">
+    <div class="cake-wrap">
+      <div class="cake-anim" id="cakeAnim">🎂</div>
+      <div class="steam">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <h2>Menunggu Konfirmasi Admin...</h2>
+    <p>Pesananmu sudah masuk! Admin sedang memproses pembayaran.</p>
+    <div class="dots">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="order-info" id="orderInfo"></div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const paymentData = JSON.parse(localStorage.getItem("paymentData"));
+
+      if (!paymentData || !paymentData.db_order_id) {
+        alert("Data pembayaran tidak ditemukan.");
+        window.location.href = "payment.html";
+        return;
+      }
+
+      const orderId = paymentData.db_order_id;
+
+      // Tampilkan info pesanan
+      if (paymentData.orderItems) {
+        const items = paymentData.orderItems.map(i => `${i.name} x${i.qty}`).join(", ");
+        document.getElementById("orderInfo").innerHTML = `
+          <p><strong>Order #${orderId}</strong></p>
+          <p>${items}</p>
+          <p>Total: Rp${Number(paymentData.total).toLocaleString("id-ID")}</p>
+        `;
+      }
+
+      // Animasi ganti emoji kue
+      const cakes = ["🎂", "🍰", "🧁", "🍩", "🥐"];
+      let i = 0;
+      setInterval(() => {
+        i = (i + 1) % cakes.length;
+        document.getElementById("cakeAnim").textContent = cakes[i];
+      }, 1200);
+
+      // Polling cek status setiap 5 detik
+     function cekStatus() {
+  fetch(`cek_status.php?order_id=${orderId}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "selesai") {
+        // Update HANYA payment_status dan status, jangan timpa data lain
+        const updatedData = JSON.parse(localStorage.getItem("paymentData"));
+        updatedData.payment_status = "success";
+        updatedData.status = "Payment Successful";
+        localStorage.setItem("paymentData", JSON.stringify(updatedData));
+        window.location.href = "receipt.html";
+      } else if (data.status === "dibatalkan") {
+        const updatedData = JSON.parse(localStorage.getItem("paymentData"));
+        updatedData.payment_status = "rejected";
+        updatedData.status = "Payment Rejected";
+        localStorage.setItem("paymentData", JSON.stringify(updatedData));
+        window.location.href = "receipt.html";
+      }
+    })
+    .catch(err => console.error("Error:", err));
+}
+
+      setInterval(cekStatus, 5000);
+      cekStatus();
+    });
+  </script>
+
+</body>
+</html>

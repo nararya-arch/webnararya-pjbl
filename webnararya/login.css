@@ -1,0 +1,346 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* BACKGROUND LOGIN */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("assets/bglogin.png");  /* Pastikan path gambar benar */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+h1 {
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #d6492e;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0 20px;
+}
+
+button {
+  border-radius: 20px;
+  border: 1px solid #d6492e;
+  background-color: #d6492e;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 12px 38px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: transform 0.2s ease-in;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.04);
+}
+
+button.ghost {
+  background-color: transparent;
+  border-color: #ffffff;
+}
+
+form {
+  background-color: rgba(255, 250, 247, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 50px;
+  height: 100%;
+  text-align: center;
+}
+
+input {
+  background-color: #f3ece7;
+  border: none;
+  padding: 12px 15px;
+  margin: 8px 0;
+  width: 100%;
+  border-radius: 12px;
+  outline: none;
+  color: #5f4a3d;
+}
+
+input::placeholder {
+  color: #a07f70;
+}
+
+.container {
+  background-color: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12),
+              0 10px 10px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+  width: 900px;
+  max-width: 100%;
+  min-height: 560px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+
+/* LOGIN AWAL */
+.sign-in-container {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+}
+
+.sign-up-container {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+
+.container.right-panel-active .sign-in-container {
+  transform: translateX(100%);
+}
+
+.container.right-panel-active .sign-up-container {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  animation: show 0.6s;
+}
+
+@keyframes show {
+  0%, 49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+
+  50%, 100% {
+    opacity: 1;
+    z-index: 5;
+  }
+}
+
+.overlay-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+
+.container.right-panel-active .overlay-container {
+  transform: translateX(-100%);
+}
+
+.overlay {
+  background: linear-gradient(135deg, #d6492e, #e56d4b);
+  color: white;
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.container.right-panel-active .overlay {
+  transform: translateX(50%);
+}
+
+.overlay-panel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 40px;
+  text-align: center;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.overlay-left {
+  left: 0;
+  transform: translateX(-20%);
+}
+
+.container.right-panel-active .overlay-left {
+  transform: translateX(0);
+}
+
+.overlay-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+.container.right-panel-active .overlay-right {
+  transform: translateX(20%);
+}
+
+.overlay-panel h1,
+.overlay-panel p {
+  color: white;
+}
+
+.back-link {
+  margin-top: 16px;
+  text-decoration: none;
+  color: #d6492e;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+  .container {
+    width: 95%;
+    min-height: 620px;
+  }
+
+  .overlay-container {
+    display: none;
+  }
+
+  .sign-in-container,
+  .sign-up-container {
+    width: 100%;
+  }
+
+  .sign-up-container {
+    transform: translateX(100%);
+  }
+
+  .container.right-panel-active .sign-in-container {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  .container.right-panel-active .sign-up-container {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  form {
+    padding: 0 30px;
+  }
+
+}
+
+/* =========================
+   SMOOTH OPEN ANIMATION
+========================= */
+
+body {
+  animation: fadePage 1s ease;
+}
+
+.container {
+  animation: zoomSmooth 1s ease;
+}
+
+@keyframes fadePage {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomSmooth {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* FIX GHOST BUTTON DI IPAD */
+.login-container,
+.auth-container,
+.container {
+  overflow: hidden;
+  position: relative;
+}
+
+.login-form,
+.form-box,
+.left-box,
+.left-panel {
+  position: relative;
+  z-index: 5;
+  background: #fffaf7;
+}
+
+.welcome-box,
+.right-box,
+.right-panel {
+  position: relative;
+  z-index: 2;
+}
+
+/* pastikan tombol di panel kanan tidak masuk ke area kiri */
+.right-panel button,
+.right-box button,
+.welcome-box button {
+  position: relative;
+  z-index: 3;
+}
+
+/* khusus ukuran iPad/tablet */
+@media (max-width: 1024px) {
+  .login-container,
+  .auth-container,
+  .container {
+    overflow: hidden;
+  }
+
+  .login-form,
+  .form-box,
+  .left-box,
+  .left-panel {
+    z-index: 10;
+  }
+}
+
+/* hilangkan elemen signup yang tidak aktif */
+.signup-form:not(.active),
+.register-form:not(.active),
+.form-register:not(.active) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

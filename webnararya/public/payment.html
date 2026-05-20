@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - Senja Bakehouse</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">SENJA BAKEHOUSE</div>
+    <ul>
+      <li><a href="index.html#home">HOME</a></li>
+      <li><a href="index.html#menu-section">MENU</a></li>
+      <li><a href="order.html">ORDER</a></li>
+      <li><a href="index.html#contact">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <section class="payment-page">
+    <div class="payment-wrapper">
+
+      <div class="payment-left">
+        <h2>Payment Details</h2>
+        <p class="subtitle">Complete your order and continue to payment.</p>
+
+        <div class="form-group">
+          <label for="customerName">Full Name</label>
+          <input 
+            type="text" 
+            id="customerName" 
+            placeholder="Enter your name"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod">
+            <option value="">Choose payment method</option>
+            <option value="ovo">OVO</option>
+            <option value="bank">Bank Transfer</option>
+            <option value="cash">Cash</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="whatsappGroup" style="display:none;">
+          <label for="customerWhatsapp">WhatsApp Number</label>
+          <input 
+            type="text" 
+            id="customerWhatsapp" 
+            placeholder="Example: 081234567890"
+            inputmode="numeric"
+          >
+          <small style="display:block; margin-top:6px; color:#7a4a35;">
+            Required for OVO and Bank Transfer. Admin will use this number to confirm your payment proof.
+          </small>
+        </div>
+
+        <div class="form-group" id="buktiGroup" style="display:none;">
+          <label for="buktiTransfer">Bukti Transfer (Screenshot)</label>
+          <input 
+            type="file" 
+            id="buktiTransfer" 
+            accept="image/*"
+          >
+          <small style="display:block; margin-top:6px; color:#7a4a35;">
+            Upload screenshot bukti transfer kamu.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="paymentNote">Additional Note</label>
+          <textarea 
+            id="paymentNote" 
+            placeholder="Optional note..."
+          ></textarea>
+        </div>
+
+        <div class="payment-buttons">
+          <button class="back-btn" type="button" onclick="goBack()">← Back</button>
+          <button class="pay-btn" type="button" onclick="payNow()">Pay Now</button>
+        </div>
+      </div>
+
+      <div class="payment-right">
+        <h3>Order Summary</h3>
+        <ul id="summaryItems"></ul>
+
+        <div class="summary-note">
+          <h4>Order Note</h4>
+          <p id="savedOrderNote">-</p>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong id="summaryTotal">Rp0</strong>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="pageTransition"></div>
+
+  <script>
+    function goPage(url) {
+      const pageTransition = document.getElementById("pageTransition");
+
+      if (pageTransition) {
+        pageTransition.classList.add("show");
+
+        setTimeout(() => {
+          window.location.href = url;
+        }, 500);
+      } else {
+        window.location.href = url;
+      }
+    }
+  </script>
+
+  <script src="payment.js"></script>
+</body>
+</html>

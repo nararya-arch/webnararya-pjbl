@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senja Bakehouse</title>
+  <link rel="stylesheet" href="style.css"> <!-- Cukup gunakan path relatif -->
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <!-- Logo kiri -->
+  <div class="logo">SENJA BAKEHOUSE</div>
+
+  <!-- Menu desktop -->
+  <ul id="nav-links">
+    <li><a href="#home" class="active">HOME</a></li>
+    <li><a href="#menu-section">MENU</a></li>
+    <li><a href="#" onclick="goToOrder(event)">ORDER</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+
+  <!-- Profile login -->
+  <div class="profile-box" onclick="handleProfileClick()">
+    <div class="profile-circle" id="profileCircle">👤</div>
+    <span class="profile-name" id="profileText">Login</span>
+  </div>
+
+  <!-- Hamburger untuk HP -->
+  <div class="hamburger" id="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</nav>
+
+<!-- COVER -->
+<section id="home" class="cover">
+  <div class="overlay"></div>
+
+  <div class="cover-content">
+    <img src="assets/judul.png" alt="Senja Bakehouse" class="judul-img fade-up delay-1">
+
+    <div class="open-box fade-up delay-2">
+      <p class="open-title">WE'RE OPEN</p>
+      <p>MONDAY - FRIDAY : 08:00 - 21:00</p>
+      <p>WEEKEND : 09:00 - 20:00</p>
+    </div>
+
+    <div class="cover-buttons fade-up delay-3">
+      <a href="#menu-section" class="btn">MENU</a>
+      <a href="#" class="btn" onclick="goToOrder(event)">ORDER</a>
+
+    </div>
+  </div>
+
+  <div class="cover-fade"></div>
+</section>
+
+<!-- MENU -->
+<section id="menu-section" class="menu-section">
+  <div class="menu-grid">
+
+    <div class="menu-item">
+      <img src="assets/menuerasebg1.png" class="menu-card">
+    </div>
+
+    <div class="menu-item">
+      <img src="assets/menuerasebg2.png" class="menu-card">
+    </div>
+
+    <div class="menu-item">
+      <img src="assets/menuerasebg3.png" class="menu-card">
+    </div>
+
+    <div class="menu-item">
+      <img src="assets/menuerasebg9.png" class="menu-card">
+    </div>
+
+    <div class="menu-item">
+      <img src="assets/menuerasebg5.png" class="menu-card">
+    </div>
+
+    <div class="menu-item">
+      <img src="assets/menuerasebg6.png" class="menu-card">
+    </div>
+
+    <div class="menu-item">
+      <img src="assets/menuerasebg7.png" class="menu-card">
+    </div>
+
+    <div class="menu-item">
+      <img src="assets/menuerasebg8.png" class="menu-card">
+    </div>
+
+  </div>
+
+  <div class="menu-order-wrap">
+    <a href="#" class="btn" onclick="goToOrder(event)">ORDER</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-container">
+    
+    <div class="contact-left">
+      <p class="contact-label">GET IN TOUCH</p>
+      <h2>Contact Us</h2>
+
+      <p class="contact-desc">
+        Let’s make your day sweeter with fresh desserts from Senja Bakehouse.
+        Feel free to visit our store or reach us through social media.
+      </p>
+
+      <div class="contact-info">
+        <p>📍 Jl. Mawar No. 12, Jakarta</p>
+        <p>📞 0812-3456-7890</p>
+        <p>📷 @senjabakehouse</p>
+        <p>🕒 08.00 - 21.00 WIB</p>
+      </div>
+
+      <div class="contact-buttons">
+        <a href="https://wa.me/6281234567890?text=Halo%20saya%20ingin%20order%20kue"
+           class="contact-btn" target="_blank">
+          💬 WhatsApp
+        </a>
+
+        <a href="https://instagram.com/senjabakehouse"
+           class="contact-btn secondary" target="_blank">
+          📷 Instagram
+        </a>
+      </div>
+    </div>
+<div class="contact-right" style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+  <div class="contact-card">
+    <h3>Visit Our Bakery</h3>
+    <p>
+      Freshly baked, beautifully served, and made with love every single day.
+    </p>
+    <div class="contact-hours">
+      <p><strong>Monday - Friday</strong></p>
+      <p>08.00 - 21.00</p>
+      <br>
+      <p><strong>Weekend</strong></p>
+      <p>09.00 - 20.00</p>
+    </div>
+  </div>
+
+  <!-- TOMBOL ADMIN -->
+  <div id="adminBtnWrap" style="display: none; text-align: center;">
+    <a href="../admin/index.php" class="contact-btn admin-btn">
+      ⚙️ Admin Dashboard
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- POPUP PROFILE -->
+<div id="profilePopup" class="popup">
+  <div class="popup-box">
+    <h2 id="popupName">Hi 👋</h2>
+    <p>Do you want to logout?</p>
+
+    <div class="popup-actions">
+      <button onclick="logoutUser()">Logout</button>
+      <button class="cancel-btn" onclick="closePopup()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- SOUND -->
+<audio id="clickSound" src="click.mp3"></audio>
+
+<!-- SCROLL TOP -->
+<button id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+<div id="pageTransition"></div>
+
+</body>
+</html>

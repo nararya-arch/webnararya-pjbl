@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order - Senja Bakehouse</title>
+  <link rel="stylesheet" href="order.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+  <div class="logo">SENJA BAKEHOUSE</div>
+  <ul id="nav-links">
+    <li><a href="index.html#home">HOME</a></li>
+    <li><a href="index.html#menu-section">MENU</a></li>
+    <li><a href="order.html" class="active">ORDER</a></li>
+    <li><a href="index.html#contact">CONTACT</a></li>
+  </ul>
+  <div class="profile-box" onclick="handleProfileClick()">
+    <div class="profile-circle" id="profileCircle">👤</div>
+    <span class="profile-name" id="profileText">Login</span>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</nav>
+
+  <section class="order-page">
+    <div class="top-bar">
+      <div>
+        <h2 id="welcomeUser">Hi, Sweetie 👋</h2>
+        <p class="subtext">Choose your favorite dessert and add it to cart.</p>
+      </div>
+      <div class="top-actions">
+        <button class="back-btn" onclick="goHome()">← Back</button>
+        <div class="cart-icon-wrap" onclick="toggleCart()">
+          <span class="cart-count" id="cartCount">0</span>
+          🛒
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-list">
+
+      <div class="order-card">
+        <img src="assets/kue1.png" alt="Strawberry Cake" class="order-cake">
+        <div class="order-info">
+          <h3>STRAWBERRY CAKE</h3>
+          <p>Rp28.000</p>
+        </div>
+        <button type="button" onclick="addToCart('Strawberry Cake', 28000)">Add</button>
+      </div>
+
+      <div class="order-card">
+        <img src="assets/kue5.png" alt="Midnight Berry Choco Cake" class="order-cake">
+        <div class="order-info">
+          <h3>MIDNIGHT BERRY CHOCO CAKE</h3>
+          <p>Rp30.000</p>
+        </div>
+        <button type="button" onclick="addToCart('Midnight Berry Choco Cake', 30000)">Add</button>
+      </div>
+
+      <div class="order-card">
+        <img src="assets/kue2.png" alt="Golden Berry Cheesecake" class="order-cake">
+        <div class="order-info">
+          <h3>GOLDEN BERRY CHEESECAKE</h3>
+          <p>Rp32.000</p>
+        </div>
+        <button type="button" onclick="addToCart('Golden Berry Cheesecake', 32000)">Add</button>
+      </div>
+
+      <div class="order-card">
+        <img src="assets/kue6.png" alt="Blueberry Cream Dream" class="order-cake">
+        <div class="order-info">
+          <h3>BLUEBERRY CREAM DREAM</h3>
+          <p>Rp32.000</p>
+        </div>
+        <button type="button" onclick="addToCart('Blueberry Cream Dream', 32000)">Add</button>
+      </div>
+
+      <div class="order-card">
+        <img src="assets/kue3.png" alt="Sunset Strawberry Roll" class="order-cake">
+        <div class="order-info">
+          <h3>SUNSET STRAWBERRY ROLL</h3>
+          <p>Rp25.000</p>
+        </div>
+        <button type="button" onclick="addToCart('Sunset Strawberry Roll', 25000)">Add</button>
+      </div>
+
+      <div class="order-card">
+        <img src="assets/kue7.png" alt="Strawberry Honey Waffle" class="order-cake">
+        <div class="order-info">
+          <h3>STRAWBERRY HONEY WAFFLE</h3>
+          <p>Rp27.000</p>
+        </div>
+        <button type="button" onclick="addToCart('Strawberry Honey Waffle', 27000)">Add</button>
+      </div>
+
+      <div class="order-card">
+        <img src="assets/kue4.png" alt="Choco Cherry Bliss Cupcake" class="order-cake">
+        <div class="order-info">
+          <h3>CHOCO CHERRY BLISS CUPCAKE</h3>
+          <p>Rp20.000</p>
+        </div>
+        <button type="button" onclick="addToCart('Choco Cherry Bliss Cupcake', 20000)">Add</button>
+      </div>
+
+      <div class="order-card">
+        <img src="assets/kue8.png" alt="Strawberry Velvet Layer" class="order-cake">
+        <div class="order-info">
+          <h3>STRAWBERRY VELVET LAYER</h3>
+          <p>Rp30.000</p>
+        </div>
+        <button type="button" onclick="addToCart('Strawberry Velvet Layer', 30000)">Add</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OVERLAY CART -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+  <!-- SIDEBAR CART -->
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 Your Cart</h3>
+      <button type="button" class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <ul id="cartItems"></ul>
+
+    <div class="note-box">
+      <label for="orderNote">Order Note</label>
+      <textarea id="orderNote" placeholder="Example: less sugar, no cherry, extra topping"></textarea>
+    </div>
+
+    <div class="cart-footer">
+      <h4>Total: <span id="totalPrice">Rp0</span></h4>
+      <div class="cart-buttons">
+        <button type="button" class="clear-btn" onclick="clearCart()">Clear</button>
+        <button type="button" class="checkout-btn" onclick="goToPayment()">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- POPUP PROFILE -->
+  <div id="profilePopup" class="popup">
+    <div class="popup-box">
+      <h2 id="popupName">Hi 👋</h2>
+      <p>Do you want to logout?</p>
+      <div class="popup-actions">
+        <button onclick="logoutUser()">Logout</button>
+        <button onclick="closePopup()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="clickSound" src="click.mp3" preload="auto"></audio>
+
+  <script src="order.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      const profileText = document.getElementById("profileText");
+      const profileCircle = document.getElementById("profileCircle");
+
+      if (currentUser && currentUser.username) {
+        if (profileText) profileText.textContent = currentUser.username;
+        if (profileCircle) profileCircle.textContent =
+          currentUser.username.charAt(0).toUpperCase();
+      } else {
+        if (profileText) profileText.textContent = "Login";
+        if (profileCircle) profileCircle.textContent = "👤";
+      }
+    });
+  </script>
+
+  <div id="pageTransition"></div>
+
+  <script>
+    function goToPayment() {
+      const pageTransition = document.getElementById("pageTransition");
+      pageTransition.classList.add("show");
+      setTimeout(() => {
+        window.location.href = "payment.html";
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>

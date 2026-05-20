@@ -1,0 +1,118 @@
+<?php
+// Ambil order_id dari URL
+$order_id = $_GET['order_id'];
+
+// Koneksi ke database dan ambil data pesanan berdasarkan order_id
+$query = "SELECT * FROM orders WHERE order_id = ?";
+$stmt = $conn->prepare($query);
+$stmt->bind_param("i", $order_id);
+$stmt->execute();
+$result = $stmt->get_result();
+$order = $result->fetch_assoc();
+?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt - Senja Bakehouse</title>
+  <link rel="stylesheet" href="receipt.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">SENJA BAKEHOUSE</div>
+    <ul>
+      <li><a href="index.html#home">HOME</a></li>
+      <li><a href="index.html#menu-section">MENU</a></li>
+      <li><a href="order.html">ORDER</a></li>
+      <li><a href="index.html#contact">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <section class="receipt-page">
+    <div class="receipt-card">
+
+      <div class="receipt-top" id="receiptTop">
+        <div class="success-icon" id="receiptIcon">⌛</div>
+        <h1 id="receiptTitle">Menunggu Konfirmasi Admin</h1>
+        <p id="receiptMessage">
+          Pesanan berhasil dibuat. Pembayaran akan sukses setelah admin melakukan ACC.
+        </p>
+      </div>
+
+      <div class="receipt-info">
+        <div class="info-row">
+          <span>Order ID</span>
+          <strong id="receiptId"><?php echo $order['order_id']; ?></strong>
+        </div>
+        <div class="info-row">
+          <span>Name</span>
+          <strong id="receiptName"><?php echo $order['name']; ?></strong>
+        </div>
+        <div class="info-row">
+          <span>Payment Method</span>
+          <strong id="receiptMethod"><?php echo $order['payment_method']; ?></strong>
+        </div>
+        <div class="info-row" id="whatsappReceiptRow" style="display:none;">
+          <span>WhatsApp</span>
+          <strong id="receiptWhatsapp"><?php echo $order['whatsapp']; ?></strong>
+        </div>
+        <div class="info-row">
+          <span>Status</span>
+          <strong class="pending" id="receiptStatus"><?php echo $order['status']; ?></strong>
+        </div>
+        <div class="info-row">
+          <span>Date</span>
+          <strong id="receiptDate"><?php echo $order['date']; ?></strong>
+        </div>
+        <div class="info-row">
+          <span>Time</span>
+          <strong id="receiptTime"><?php echo $order['time']; ?></strong>
+        </div>
+      </div>
+
+      <div class="receipt-items">
+        <h3>Order Details</h3>
+        <ul id="receiptItems">
+          <?php 
+            // Misalnya items adalah array dalam format JSON atau serialized
+            $items = json_decode($order['items']); 
+            foreach ($items as $item) {
+                echo "<li>{$item->name} - {$item->quantity} x {$item->price}</li>";
+            }
+          ?>
+        </ul>
+      </div>
+
+      <div class="receipt-note">
+        <h4>Order Note</h4>
+        <p id="receiptOrderNote"><?php echo $order['order_note']; ?></p>
+      </div>
+
+      <div class="receipt-note">
+        <h4>Payment Note</h4>
+        <p id="receiptPaymentNote"><?php echo $order['payment_note']; ?></p>
+      </div>
+
+      <div class="receipt-total">
+        <span>Total Payment</span>
+        <strong id="receiptTotal">Rp<?php echo number_format($order['total'], 0, ',', '.'); ?></strong>
+      </div>
+
+      <div class="receipt-buttons">
+        <button onclick="checkPaymentStatus()">Cek Status</button>
+        <button id="waProofBtn" style="display:none;" onclick="sendProofWhatsapp()">
+          Kirim Bukti Transfer via WhatsApp
+        </button>
+        <button onclick="printReceipt()">Print</button>
+        <button class="home-btn" onclick="goHome()">Back to Home</button>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="receipt.js"></script>
+</body>
+</html>
